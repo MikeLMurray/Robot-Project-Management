@@ -6,6 +6,11 @@ export default withMermaid(
     title: 'Learn the System',
     description: '2027 SystemCore, CTRE Swerve & REV Mechanisms Training',
     base: '/learn-the-system/',
+    vite: {
+      optimizeDeps: {
+        include: ['fastdom', 'mermaid']
+      }
+    },
     themeConfig: {
       search: { provider: 'local' },
       nav: [

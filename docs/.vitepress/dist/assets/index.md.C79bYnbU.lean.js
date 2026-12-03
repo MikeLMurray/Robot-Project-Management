@@ -1,0 +1,1 @@
+import{_ as t,o as s,c as a,a5 as r}from"./chunks/framework.B98hNgPN.js";const _=JSON.parse('{"title":"Learn the System","description":"","frontmatter":{},"headers":[],"relativePath":"index.md","filePath":"index.md"}'),n={name:"index.md"};function o(m,e,l,i,h,c){return s(),a("div",null,[...e[0]||(e[0]=[r("",3)])])}const y=t(n,[["render",o]]);export{_ as __pageData,y as default};
