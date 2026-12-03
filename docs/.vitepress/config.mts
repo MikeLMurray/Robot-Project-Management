@@ -5,7 +5,7 @@ export default withMermaid(
   defineConfig({
     title: 'Learn the System',
     description: '2027 SystemCore, CTRE Swerve & REV Mechanisms Training',
-    base: '/learn-the-system/',
+    base: '/Robot-Project-Management/',
     vite: {
       optimizeDeps: {
         include: ['fastdom', 'mermaid']
