@@ -1,4 +1,4 @@
-name: Deploy Learn the System to GitHub Pages
+name: Deploy Robot-Project-Management to GitHub Pages
 on:
   push:
     branches: [main]
