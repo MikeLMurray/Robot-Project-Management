@@ -18,7 +18,7 @@ flowchart TD
 1. **Power First (Battery → Main Breaker → PDH)**
    - Is the battery charged (at least **12.0V** resting) and plugged in securely?
    - Is the **120A main breaker** closed?
-   - Does the **PDH** have power, and is the specific channel's breaker/fuse for that motor intact?
+   - Does the <TermTip term="PDH" tip="Power Distribution Hub: splits 12V battery power into protected channels and reports voltage/current telemetry." /> have power, and is the specific channel's breaker/fuse for that motor intact?
 
 2. **Comms & Enable State (Driver Station → Radio → roboRIO / SystemCore)**
    - In the Driver Station, are **Communications**, **Robot Code**, and **Joysticks** all green?
@@ -28,9 +28,9 @@ flowchart TD
 3. **CAN Bus & Device Health (Tuner / REV Hardware Client)**
    - Open **Phoenix Tuner X** (CTRE) or **REV Hardware Client** (REV).
    - Can you see the motor controller or sensor? If it's missing or blinking red, check:
-     - **CAN H / CAN L** wiring (no loose WAGO/crimps, not swapped).
+     - <TermTip term="CAN H / CAN L" tip="The two differential data wires (usually yellow = High, green = Low) that carry CAN bus messages between devices." /> wiring (no loose WAGO/crimps, not swapped).
      - **Duplicate or wrong CAN IDs**.
-     - **120-Ohm termination** at both ends of the bus.
+     - <TermTip term="120-Ohm termination" tip="Resistors placed at both physical ends of the CAN bus to prevent signal reflections and communication errors." /> at both ends of the bus.
 
 4. **Software & Sensors (Commands, Mode & Limits)**
    - Are you in the right mode (**Teleop** vs. **Auto**)?
@@ -79,3 +79,8 @@ flowchart TD
     explanation: 'When power, comms, and CAN are all healthy, check software: mode, command scheduling, and limit switches.'
   }
 ]" />
+
+## Further Reading (WPILib)
+
+- [Status Light Quick Reference](https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/status-lights-ref.html)
+- [Driver Station Troubleshooting](https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station.html)

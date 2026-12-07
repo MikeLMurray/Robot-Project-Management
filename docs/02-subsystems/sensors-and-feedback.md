@@ -26,7 +26,7 @@ flowchart LR
   - Used to zero encoders safely and stop motors before they hit mechanical limits.
 
 - **Vision & AprilTags (Field-Relative Pose & Alignment)**
-  - Cameras detect **AprilTags** placed around the field to calculate the robot's exact position and angle on the field.
+  - Cameras detect <TermTip term="AprilTags" tip="High-contrast 2D fiducial markers placed around the field that cameras use to calculate exact robot position and angle." /> placed around the field to calculate the robot's exact position and angle on the field.
   - Software fuses AprilTag measurements with wheel encoders and the gyro to correct drift over a match, and can auto-align to scoring targets.
 
 ## Why This Matters for the System
@@ -77,4 +77,9 @@ flowchart LR
     explanation: 'Limit switches and beam breaks provide simple on/off detection for mechanism limits and game-piece presence.'
   }
 ]" />
+
+## Further Reading (WPILib)
+
+- [WPILib Sensors Overview](https://docs.wpilib.org/en/stable/docs/hardware/sensors/sensors-overview.html)
+- [AprilTags & Vision Processing](https://docs.wpilib.org/en/stable/docs/software/vision-processing/apriltag/apriltag-intro.html)
 

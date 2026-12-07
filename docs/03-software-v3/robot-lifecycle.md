@@ -78,3 +78,8 @@ flowchart LR
     explanation: 'Test mode is for pit/practice diagnostics without running normal match commands.'
   }
 ]" />
+
+## Further Reading (WPILib)
+
+- [Command-Based Programming](https://docs.wpilib.org/en/stable/docs/software/commandbased/index.html)
+- [The Command Scheduler](https://docs.wpilib.org/en/stable/docs/software/commandbased/command-scheduler.html)

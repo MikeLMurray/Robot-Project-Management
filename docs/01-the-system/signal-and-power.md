@@ -1,4 +1,4 @@
-# 1.2 Power & CAN Topology
+# 1.2 Power & <TermTip term="CAN" tip="Controller Area Network: a two-wire daisy-chained communication bus connecting the roboRIO/SystemCore to motor controllers, PDH, and sensors." /> Topology
 
 Every motor controller on the robot sits at the intersection of two networks: **Power** (delivering electrical energy from the battery) and **CAN** (carrying commands and sensor feedback between software and hardware).
 
@@ -57,3 +57,8 @@ import SystemQuiz from '../.vitepress/components/SystemQuiz.vue'
 ## Check Your Understanding
 
 <SystemQuiz />
+
+## Further Reading (WPILib)
+
+- [Wiring the FRC Control System](https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-1/index.html)
+- [FRC CAN Bus](https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/can-wiring-basics.html)

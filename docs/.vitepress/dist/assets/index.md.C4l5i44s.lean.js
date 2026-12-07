@@ -1,0 +1,1 @@
+import{_ as t,o as a,c as o,a5 as s}from"./chunks/framework.BuJPZDIs.js";const _=JSON.parse('{"title":"Learn the System","description":"","frontmatter":{},"headers":[],"relativePath":"index.md","filePath":"index.md"}'),r={name:"index.md"};function n(m,e,i,l,c,h){return a(),o("div",null,[...e[0]||(e[0]=[s("",3)])])}const p=t(r,[["render",n]]);export{_ as __pageData,p as default};

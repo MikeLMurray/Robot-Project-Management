@@ -1,7 +1,9 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, reactive } from 'vue'
+import { withBase } from 'vitepress'
 
 const selectedId = ref('ds')
+const imgError = reactive({})
 
 const nodes = {
   ds: {
@@ -58,6 +60,15 @@ const nodes = {
     h: 48,
     definition: 'Motor controllers used for robot mechanisms (arms, intakes, shooters, elevators), receiving commands over CAN and reporting encoder/current feedback.'
   },
+  motors: {
+    id: 'motors',
+    label: 'Motors (NEO)',
+    x: 745,
+    y: 125,
+    w: 130,
+    h: 48,
+    definition: 'Brushless motors (such as the REV NEO) driven by the SPARK Flex/MAX controllers to power intakes, arms, shooters, and elevators.'
+  },
   batt: {
     id: 'batt',
     label: '12V Battery',
@@ -86,7 +97,8 @@ const edges = [
   'M 495 82 L 540 149',      // SC -> Spark
   'M 310 219 L 350 219',     // Batt -> PDH
   'M 495 208 L 797 68',      // PDH -> Talon
-  'M 495 219 L 540 149'      // PDH -> Spark
+  'M 495 219 L 540 149',     // PDH -> Spark
+  'M 705 149 L 745 149'      // Spark -> Motors
 ]
 
 function selectNode(id) {
@@ -98,6 +110,11 @@ function selectNode(id) {
   <div class="big-picture">
     <div class="bp-canvas-wrap">
       <svg viewBox="0 0 895 270" class="bp-svg" role="img" aria-label="Interactive Big Picture robot system diagram">
+        <defs>
+          <filter id="bp-3d-shadow" x="-10%" y="-10%" width="125%" height="135%">
+            <feDropShadow dx="0" dy="4" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.22" />
+          </filter>
+        </defs>
         <g v-for="(d, i) in edges" :key="i">
           <path :d="d" class="bp-edge" />
         </g>
@@ -106,20 +123,29 @@ function selectNode(id) {
           v-for="node in Object.values(nodes)"
           :key="node.id"
           class="bp-node"
-          :class="{ selected: selectedId === node.id }"
+          :class="[`bp-node-${node.id}`, { selected: selectedId === node.id }]"
           @click="selectNode(node.id)"
         >
+          <rect
+            :x="node.x"
+            :y="node.y + 4"
+            :width="node.w"
+            :height="node.h"
+            rx="8"
+            class="bp-node-depth"
+          />
           <rect
             :x="node.x"
             :y="node.y"
             :width="node.w"
             :height="node.h"
             rx="8"
+            filter="url(#bp-3d-shadow)"
             class="bp-node-rect"
           />
           <text
             :x="node.x + node.w / 2"
-            :y="node.y + node.h / 2 + 4"
+            :y="node.y + node.h / 2 + 5"
             text-anchor="middle"
             class="bp-node-label"
           >
@@ -130,7 +156,16 @@ function selectNode(id) {
     </div>
 
     <div class="bp-definition" v-if="selectedId">
-      <strong>{{ nodes[selectedId].label }}:</strong> {{ nodes[selectedId].definition }}
+      <img
+        v-if="!imgError[selectedId]"
+        :src="withBase(`/images/components/${selectedId}.png`)"
+        :alt="nodes[selectedId].label"
+        class="bp-def-img"
+        @error="imgError[selectedId] = true"
+      />
+      <div class="bp-def-text">
+        <strong>{{ nodes[selectedId].label }}:</strong> {{ nodes[selectedId].definition }}
+      </div>
     </div>
   </div>
 </template>
@@ -170,11 +205,40 @@ function selectNode(id) {
   cursor: pointer;
 }
 
+.bp-node-depth {
+  fill: rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+
 .bp-node-rect {
   fill: var(--vp-c-bg-soft);
   stroke: var(--vp-c-border);
-  stroke-width: 1.5;
-  transition: stroke 0.15s ease, fill 0.15s ease;
+  stroke-width: 1.75;
+  transition: stroke 0.15s ease, fill 0.15s ease, transform 0.15s ease;
+}
+
+.bp-node-ds .bp-node-rect,
+.bp-node-radio .bp-node-rect {
+  fill: rgba(59, 130, 246, 0.14);
+  stroke: #3b82f6;
+}
+
+.bp-node-sc .bp-node-rect {
+  fill: rgba(139, 92, 246, 0.16);
+  stroke: #8b5cf6;
+}
+
+.bp-node-pdh .bp-node-rect,
+.bp-node-battery .bp-node-rect {
+  fill: rgba(245, 158, 11, 0.16);
+  stroke: #f59e0b;
+}
+
+.bp-node-mc .bp-node-rect,
+.bp-node-motors .bp-node-rect,
+.bp-node-sensors .bp-node-rect {
+  fill: rgba(16, 185, 129, 0.14);
+  stroke: #10b981;
 }
 
 .bp-node:hover .bp-node-rect {
@@ -183,24 +247,40 @@ function selectNode(id) {
 
 .bp-node.selected .bp-node-rect {
   stroke: var(--vp-c-brand-1);
-  stroke-width: 2.5;
+  stroke-width: 2.75;
   fill: var(--vp-c-brand-soft);
 }
 
 .bp-node-label {
   fill: var(--vp-c-text-1);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   pointer-events: none;
 }
 
 .bp-definition {
   margin-top: 12px;
-  padding: 10px 12px;
+  padding: 12px;
   border-radius: 8px;
   background: var(--vp-c-bg);
   border: 1px solid var(--vp-c-divider);
   font-size: 0.92rem;
   color: var(--vp-c-text-1);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.bp-def-img {
+  width: 110px;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--vp-c-divider);
+  flex-shrink: 0;
+}
+
+.bp-def-text {
+  flex: 1;
 }
 </style>

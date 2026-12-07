@@ -9,3 +9,8 @@ import BigPictureDiagram from '../.vitepress/components/BigPictureDiagram.vue'
 </script>
 
 <BigPictureDiagram />
+
+## Further Reading (WPILib)
+
+- [FRC Control System Hardware Overview](https://docs.wpilib.org/en/stable/docs/controls-overviews/control-system-hardware.html)
+- [FRC Control System Software Overview](https://docs.wpilib.org/en/stable/docs/controls-overviews/control-system-software.html)
