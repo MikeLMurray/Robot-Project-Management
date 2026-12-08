@@ -16,7 +16,7 @@ flowchart TD
 ## The 4 Stages of One Loop
 
 1. **Input (Driver Station → Robot)**
-   - Your joysticks, buttons, and match mode (**Disabled**, **Autonomous**, **Teleop**) are packaged by the Driver Station and sent over Wi-Fi to the Robot Radio, then over Ethernet into the **SystemCore / roboRIO**.
+   - Your joysticks, buttons, and match mode (<TermTip term="Disabled" tip="Safety state where all motor outputs are zeroed, while sensors and telemetry keep running." />, <TermTip term="Autonomous" tip="The 15-second pre-programmed match period where the robot runs without driver input." />, <TermTip term="Teleop" tip="The driver-controlled match period where joysticks and buttons command the robot." />) are packaged by the Driver Station and sent over Wi-Fi to the Robot Radio, then over Ethernet into the **SystemCore / roboRIO**.
 
 2. **Decision (Software & Commands)**
    - The robot code reads the latest joystick values and sensor readings, runs the active **Commands** and **Subsystems**, and calculates target outputs (like wheel speeds or arm angles).
@@ -26,7 +26,7 @@ flowchart TD
    - Each motor controller uses power from the <TermTip term="PDH" tip="Power Distribution Hub: splits 12V battery power into protected channels and reports voltage/current telemetry." /> to drive its motor with the requested voltage or current.
 
 4. **Feedback (Sensors → Software & Telemetry)**
-   - **Encoders**, **gyros/IMUs**, and **limit switches** measure what actually happened and send that data back to the motor controllers and **SystemCore / roboRIO**.
+   - <TermTip term="Encoders" tip="Sensors that measure motor or shaft rotation to report position and speed." />, <TermTip term="gyros" tip="Inertial sensors that measure the robot's rotation and heading on the field." />, and **limit switches** measure what actually happened and send that data back to the motor controllers and **SystemCore / roboRIO**.
    - The robot uses that feedback on the very next loop to stay accurate, and sends <TermTip term="telemetry" tip="Live robot data (battery voltage, motor currents, sensor values, and logs) sent back to the Driver Station or dashboard." /> back to the Driver Station so the drive team and pit crew can see what the robot is doing.
 
 ## Why 20 ms Matters

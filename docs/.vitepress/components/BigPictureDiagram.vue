@@ -15,6 +15,15 @@ const nodes = {
     h: 48,
     definition: 'The laptop and joysticks/controllers used by drivers and operators. It sends control inputs to the robot and displays live status, battery voltage, and telemetry.'
   },
+  joystick: {
+    id: 'joystick',
+    label: 'Joystick / Controller',
+    x: 20,
+    y: 125,
+    w: 130,
+    h: 48,
+    definition: 'USB gamepads or flight sticks plugged into the Driver Station laptop that turn driver hand movements into drive and mechanism commands.'
+  },
   radio: {
     id: 'radio',
     label: 'Robot Radio',
@@ -33,23 +42,23 @@ const nodes = {
     h: 48,
     definition: 'The main robot controller that runs your robot software, reads sensors, executes subsystems/commands, and sends setpoints to motor controllers.'
   },
-  canivore: {
-    id: 'canivore',
-    label: 'CTRE CANivore',
-    x: 540,
-    y: 20,
-    w: 135,
-    h: 48,
-    definition: 'A dedicated high-speed CAN FD interface that isolates swerve drivetrain traffic from the rest of the robot for fast, deterministic control.'
-  },
   talon: {
     id: 'talon',
     label: 'CTRE TalonFX Swerve',
-    x: 720,
+    x: 540,
     y: 20,
-    w: 155,
+    w: 165,
     h: 48,
     definition: 'Brushless motor controllers (and integrated motors) used for swerve drive and steer, turning electrical power and CAN FD commands into precise wheel motion.'
+  },
+  kraken: {
+    id: 'kraken',
+    label: 'Motors (Kraken)',
+    x: 745,
+    y: 20,
+    w: 130,
+    h: 48,
+    definition: 'High-power brushless Kraken X60 motors integrated with TalonFX controllers to drive and steer the swerve modules.'
   },
   spark: {
     id: 'spark',
@@ -90,18 +99,20 @@ const nodes = {
 }
 
 const edges = [
+  'M 85 125 L 85 93',        // Joystick -> DS
   'M 150 69 L 190 69',       // DS -> Radio
   'M 310 69 L 350 69',       // Radio -> SC
-  'M 495 58 L 540 44',       // SC -> CANivore
-  'M 675 44 L 720 44',       // CANivore -> Talon
+  'M 495 58 L 540 44',       // SC -> Talon
+  'M 705 44 L 745 44',       // Talon -> Kraken
   'M 495 82 L 540 149',      // SC -> Spark
   'M 310 219 L 350 219',     // Batt -> PDH
-  'M 495 208 L 797 68',      // PDH -> Talon
+  'M 495 208 L 622 68',      // PDH -> Talon
   'M 495 219 L 540 149',     // PDH -> Spark
   'M 705 149 L 745 149'      // Spark -> Motors
 ]
 
 function selectNode(id) {
+  imgError[id] = false
   selectedId.value = id
 }
 </script>
@@ -109,10 +120,10 @@ function selectNode(id) {
 <template>
   <div class="big-picture">
     <div class="bp-canvas-wrap">
-      <svg viewBox="0 0 895 270" class="bp-svg" role="img" aria-label="Interactive Big Picture robot system diagram">
+      <svg viewBox="0 0 885 270" class="bp-svg" role="img" aria-label="Interactive Big Picture robot system diagram">
         <defs>
-          <filter id="bp-3d-shadow" x="-10%" y="-10%" width="125%" height="135%">
-            <feDropShadow dx="0" dy="4" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.22" />
+          <filter id="bp-3d-shadow" x="-15%" y="-15%" width="135%" height="145%">
+            <feDropShadow dx="0" dy="6" stdDeviation="3.5" flood-color="#000000" flood-opacity="0.32" />
           </filter>
         </defs>
         <g v-for="(d, i) in edges" :key="i">
@@ -172,11 +183,12 @@ function selectNode(id) {
 
 <style scoped>
 .big-picture {
-  border: 1px solid var(--vp-c-border);
-  border-radius: 12px;
+  border: 1.5px solid var(--vp-c-brand-1);
+  border-radius: 14px;
   background: var(--vp-c-bg-soft);
-  padding: 16px;
-  margin: 20px 0;
+  padding: 20px;
+  margin: 24px 0;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
 }
 
 .bp-canvas-wrap {
@@ -184,21 +196,20 @@ function selectNode(id) {
   overflow-x: auto;
   background: var(--vp-c-bg);
   border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  padding: 8px;
+  border-radius: 10px;
+  padding: 14px;
 }
 
 .bp-svg {
   width: 100%;
-  min-width: 640px;
   height: auto;
   display: block;
 }
 
 .bp-edge {
   fill: none;
-  stroke: var(--vp-c-text-3);
-  stroke-width: 2;
+  stroke: var(--vp-c-text-2);
+  stroke-width: 2.5;
 }
 
 .bp-node {
@@ -218,8 +229,9 @@ function selectNode(id) {
 }
 
 .bp-node-ds .bp-node-rect,
+.bp-node-joystick .bp-node-rect,
 .bp-node-radio .bp-node-rect {
-  fill: rgba(59, 130, 246, 0.14);
+  fill: rgba(59, 130, 246, 0.16);
   stroke: #3b82f6;
 }
 
@@ -253,8 +265,8 @@ function selectNode(id) {
 
 .bp-node-label {
   fill: var(--vp-c-text-1);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
   pointer-events: none;
 }
 

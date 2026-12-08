@@ -1,6 +1,6 @@
 # 2.3 Sensors & Feedback
 
-Without sensors, a robot runs **open-loop**—it sends power to a motor and hopes it reaches the right spot. Sensors close the loop by measuring what actually happened so software can adjust in real time.
+Without sensors, a robot runs <TermTip term="open-loop" tip="Sending power to a motor without sensor feedback—the software does not know if the mechanism reached its target." />—it sends power to a motor and hopes it reaches the right spot. Sensors close the loop by measuring what actually happened so software can adjust in real time.
 
 ```mermaid
 flowchart LR
@@ -13,15 +13,15 @@ flowchart LR
 
 ## Core Sensor Types
 
-- **Encoders (Position & Velocity)**
+- <TermTip term="Encoders" tip="Sensors that measure motor or shaft rotation to report position and speed." /> (Position & <TermTip term="Velocity" tip="How fast a wheel, shaft, or mechanism is moving (speed with direction), usually measured in rotations per second or meters per second." />)
   - Built into motors (like Kraken/Falcon or NEO) or mounted on shafts (like CANcoders).
   - Tell software how far a wheel has rolled, how fast a flywheel is spinning, or what angle an arm/elevator is at.
 
-- **Gyro / IMU (Heading & Rotation)**
+- <TermTip term="Gyro" tip="Inertial Measurement Unit (IMU) sensor that measures the robot's rotation rate and heading angle." /> / IMU (<TermTip term="Heading" tip="The compass-like angle the robot is facing on the field, used for field-oriented swerve drive." /> & Rotation)
   - Measures which way the robot is facing on the field.
   - Essential for **field-oriented swerve drive**, so pushing forward on the joystick always drives away from the driver wall regardless of robot rotation.
 
-- **Limit Switches & Beam Breaks (Events & Hard Stops)**
+- **Limit Switches & <TermTip term="Beam Breaks" tip="Optical sensors that detect when a game piece interrupts an infrared beam, commonly used in intakes and shooters." /> (Events & Hard Stops)**
   - Simple on/off sensors that detect when a mechanism reaches the end of its travel or when a game piece enters an intake.
   - Used to zero encoders safely and stop motors before they hit mechanical limits.
 

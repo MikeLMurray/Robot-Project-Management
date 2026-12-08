@@ -70,7 +70,7 @@ stateDiagram-v2
 ## Compiling & Deploying Over Wi-Fi via the Radio
 
 1. **Compile (`./gradlew build`):**
-   - **GradleRIO** compiles your `.java` files into bytecode and packages them into a single `.jar` file alongside vendor libraries (**WPILib**, **CTRE Phoenix 6**, and **REVLib**).
+   - <TermTip term="GradleRIO" tip="WPILib's build and deploy tool that compiles Java/C++ robot code and pushes it to the roboRIO/SystemCore over the network." /> compiles your `.java` files into bytecode and packages them into a single `.jar` file alongside vendor libraries (**WPILib**, **CTRE Phoenix 6**, and **REVLib**).
 2. **Connect Over Wi-Fi:**
    - Your development laptop connects to the robot’s Wi-Fi network broadcast by the **Robot Radio**.
 3. **Deploy (`./gradlew deploy`):**

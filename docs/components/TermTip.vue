@@ -15,7 +15,8 @@ defineProps({
 .term-tip {
   position: relative;
   display: inline-block;
-  border-bottom: 1px dotted var(--vp-c-brand-1);
+  color: #2563eb;
+  border-bottom: 1.5px dotted #2563eb;
   cursor: help;
 }
 
@@ -30,8 +31,8 @@ defineProps({
   padding: 6px 10px;
   border-radius: 6px;
   background: var(--vp-c-bg-elv, #1e1e20);
-  color: var(--vp-c-text-1);
-  border: 1px solid var(--vp-c-divider);
+  color: #60a5fa;
+  border: 1px solid #3b82f6;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
   font-size: 0.82rem;
   font-weight: 400;

@@ -23,7 +23,7 @@ flowchart TD
 2. **Comms & Enable State (Driver Station → Radio → roboRIO / SystemCore)**
    - In the Driver Station, are **Communications**, **Robot Code**, and **Joysticks** all green?
    - Is the robot actually **Enabled** (and not **E-Stopped**)?
-   - Are the joysticks plugged into the expected USB/port order?
+   - Are the joysticks plugged into the expected <TermTip term="USB" tip="Universal Serial Bus: the standard wired connection used to plug joysticks and controllers into the Driver Station laptop." />/port order?
 
 3. **CAN Bus & Device Health (Tuner / REV Hardware Client)**
    - Open **Phoenix Tuner X** (CTRE) or **REV Hardware Client** (REV).

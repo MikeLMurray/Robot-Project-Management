@@ -10,7 +10,7 @@ Every motor controller on the robot sits at the intersection of two networks: **
 
 ### CAN Bus Topology (Data)
 - **SystemCore (Main Controller):** Runs robot code and sends control setpoints while reading telemetry.
-- **CANivore (CAN FD Bus):** A dedicated, high-speed CAN FD network for the swerve drivetrain (TalonFX drive/steer motors and CANcoders). Isolating swerve traffic on the CANivore keeps odometry and control loops fast and deterministic.
+- **CANivore (<TermTip term="CAN FD Bus" tip="Controller Area Network Flexible Data-Rate: a high-speed CAN bus used by CTRE CANivore for fast, deterministic swerve drivetrain control." />):** A dedicated, high-speed CAN FD network for the swerve drivetrain (TalonFX drive/steer motors and CANcoders). Isolating swerve traffic on the CANivore keeps odometry and control loops fast and deterministic.
 - **SystemCore CAN Bus:** Connects mechanism controllers (REV SPARK Flex/MAX) and the PDH (for battery voltage and per-channel current telemetry) back to the SystemCore.
 
 ```mermaid
