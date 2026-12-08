@@ -17,6 +17,7 @@ export default withMermaid(
       }
     },
     themeConfig: {
+      logo: '/images/1038-LOGO-wings.png',
       search: { provider: 'local' },
       nav: [
         { text: '1. The System', link: '/01-the-system/' },

@@ -248,6 +248,7 @@ function selectNode(id) {
 
 .bp-node-mc .bp-node-rect,
 .bp-node-motors .bp-node-rect,
+.bp-node-kraken .bp-node-rect,
 .bp-node-sensors .bp-node-rect {
   fill: rgba(16, 185, 129, 0.14);
   stroke: #10b981;
