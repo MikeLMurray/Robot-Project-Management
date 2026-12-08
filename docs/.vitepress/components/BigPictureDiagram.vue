@@ -231,18 +231,18 @@ function selectNode(id) {
 .bp-node-ds .bp-node-rect,
 .bp-node-joystick .bp-node-rect,
 .bp-node-radio .bp-node-rect {
-  fill: rgba(59, 130, 246, 0.16);
+  fill: #eff6ff;
   stroke: #3b82f6;
 }
 
 .bp-node-sc .bp-node-rect {
-  fill: rgba(139, 92, 246, 0.16);
+  fill: #f5f3ff;
   stroke: #8b5cf6;
 }
 
 .bp-node-pdh .bp-node-rect,
 .bp-node-battery .bp-node-rect {
-  fill: rgba(245, 158, 11, 0.16);
+  fill: #fffbeb;
   stroke: #f59e0b;
 }
 
@@ -250,8 +250,30 @@ function selectNode(id) {
 .bp-node-motors .bp-node-rect,
 .bp-node-kraken .bp-node-rect,
 .bp-node-sensors .bp-node-rect {
-  fill: rgba(16, 185, 129, 0.14);
+  fill: #ecfdf5;
   stroke: #10b981;
+}
+
+:global(.dark) .bp-node-ds .bp-node-rect,
+:global(.dark) .bp-node-joystick .bp-node-rect,
+:global(.dark) .bp-node-radio .bp-node-rect {
+  fill: #172554;
+}
+
+:global(.dark) .bp-node-sc .bp-node-rect {
+  fill: #2e1065;
+}
+
+:global(.dark) .bp-node-pdh .bp-node-rect,
+:global(.dark) .bp-node-battery .bp-node-rect {
+  fill: #451a03;
+}
+
+:global(.dark) .bp-node-mc .bp-node-rect,
+:global(.dark) .bp-node-motors .bp-node-rect,
+:global(.dark) .bp-node-kraken .bp-node-rect,
+:global(.dark) .bp-node-sensors .bp-node-rect {
+  fill: #064e3b;
 }
 
 .bp-node:hover .bp-node-rect {
